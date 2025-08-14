@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Curah Hujan Kabupaten Bandung</title>
+    
+    <!-- Tambahkan Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+   
+    <!-- Plugin Fullscreen -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.fullscreen@2.4.0/Control.FullScreen.min.css"/>
+    <script src="https://unpkg.com/leaflet.fullscreen@2.4.0/Control.FullScreen.min.js"></script>
+
+    <!-- Sertakan Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Sertakan Font Awesome untuk ikon (jika perlu) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>     
+        <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Lambang_Kabupaten_Bandung%2C_Jawa_Barat%2C_Indonesia.svg" 
+                 alt="Logo Kabupaten Bandung" class="sidebar-logo">
+            <h3 class="sidebar-title">Kabupaten Bandung</h3>
+        </div>
+
+        <div class="menu">
+            <div class="menu-section">
+                <h4 class="menu-title">Menu Utama</h4>
+                <div class="menu-item active" data-target="dashboard">
+                    <i class="fas fa-home menu-icon"></i>
+                    <span>Dashboard</span>
+                </div>
+            </div>
+            
+            <div class="menu-section">
+                <h4 class="menu-title">Informasi</h4>
+                <div class="menu-item" data-target="about">
+                    <i class="fas fa-info-circle menu-icon"></i>
+                    <span>Tentang Kabupaten</span>
+                </div>
+                <div class="menu-item" data-target="rainfall">
+                    <i class="fas fa-cloud-rain menu-icon"></i>
+                    <span>Curah Hujan</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <header>
+            <h1>Dashboard Curah Hujan Kabupaten Bandung<br><span>2020–2024</span></h1>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div id="dashboard" class="content-section active">
+            <div class="dashboard-content">
+                <section class="map-container">
+                    <iframe src="https://hanipahnurdini.github.io/WebGIS_CurahHujan_KabBandung/"></iframe>
+                    <!-- Tambahkan tombol ini di dalam map-container -->
+                    <button class="fullscreen-btn" onclick="toggleFullscreen()">
+                        <i class="fas fa-expand"></i> Layar Penuh
+                    </button>
+                </section>
+                
+                
+    <!-- Grafik Utama (diperkecil) -->
+    <section class="chart-container" style="flex: 1 1 50%;">
+        <h2>Grafik Curah Hujan Tahunan</h2>
+        <canvas id="mainChart" height="250"></canvas>
+    </section>
+
+                <!-- Grafik Tambahan -->
+                <section class="chart-container" style="flex: 1 1 45%;">
+                    <h2>Statistik Penting</h2>
+                    <div class="highlight-stats">
+                        <div class="stat-card">
+                            <h3>Kecamatan Tertinggi</h3>
+                            <div class="stat-value" style="color: #e74c3c;">
+                                <i class="fas fa-mountain"></i> Pasirjambu
+                            </div>
+                            <div class="stat-detail">4,339 mm (2020-2024)</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <h3>Kecamatan Terendah</h3>
+                            <div class="stat-value" style="color: #3498db;">
+                                <i class="fas fa-tint-slash"></i> Margahayu
+                            </div>
+                            <div class="stat-detail">142 mm (2020-2024)</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <h3>Rata-rata Tahunan</h3>
+                            <div class="stat-value" style="color: #2ecc71;">
+                                <i class="fas fa-chart-line"></i> 6,247.8 mm
+                            </div>
+                            <div class="stat-detail">Per Tahun</div>
+                        </div>
+                    </div>
+                    <canvas id="comparisonChart" height="250"></canvas>
+
+                </section>
+            </div>
+        </div>
+
+        <!-- About Content -->
+        <div id="about" class="content-section">
+            <div class="about-content">
+                <!-- Logo Kabupaten Bandung -->
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Lambang_Kabupaten_Bandung%2C_Jawa_Barat%2C_Indonesia.svg" 
+                        alt="Lambang Kabupaten Bandung"
+                        style="height: 150px; width: auto; max-width: 100%; filter: drop-shadow(0 0 5px rgba(0,0,0,0.2));">
+                    <h1 style="margin-top: 15px; color: #2c3e50;">Kabupaten Bandung</h1>
+                </div>
+
+        <h2>Tentang Kabupaten Bandung</h2>
+        <p>Kabupaten Bandung adalah salah satu kabupaten di Provinsi Jawa Barat, Indonesia, dengan ibu kota berada di Kecamatan Soreang. Pada pertengahan tahun 2024, jumlah penduduknya mencapai 3.773.104 jiwa.</p>
+                
+
+        <!-- Tambahkan Peta di sini -->
+        <!-- Peta Administrasi Kabupaten Bandung -->
+        <div class="map-container" style="margin: 30px 0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: relative;">
+            <h2>Peta Administrasi Kabupaten Bandung</h2>
+            
+            <!-- Tombol Fullscreen -->
+            <button id="fullscreen-btn" style="position: absolute; top: 70px; right: 20px; z-index: 1000; 
+                    background: #1976d2; color: white; border: none; padding: 8px 15px; border-radius: 4px; 
+                    cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                <i class="fas fa-expand"></i> Layar Penuh
+            </button>
+            
+            <!-- Iframe Peta -->
+            <iframe id="map-iframe" src="https://hanipahnurdini.github.io/PetaAdministrasi_KabupatenBandung/" 
+                    style="width: 100%; height: 500px; border: none;"></iframe>
+            
+            <div style="text-align: center; margin-top: 10px; font-size: 0.9em; color: #666;">
+                <i class="fas fa-info-circle"></i> Klik dan geser untuk melihat detail peta
+            </div>
+        </div>
+
+        <script>
+        // Fungsi untuk fullscreen
+        document.getElementById('fullscreen-btn').addEventListener('click', function() {
+            const iframe = document.getElementById('map-iframe');
+            
+            // Tambahkan class saat fullscreen
+            iframe.classList.add('fullscreen-iframe');
+            
+            // Mode fullscreen modern
+            if (iframe.requestFullscreen) {
+                iframe.requestFullscreen().catch(err => {
+                    console.error("Error attempting to enable fullscreen:", err);
+                    fallbackFullscreen(iframe);
+                });
+            } 
+            // Fallback untuk browser lama
+            else if (iframe.webkitRequestFullscreen) { /* Safari */
+                iframe.webkitRequestFullscreen();
+            } 
+            else if (iframe.msRequestFullscreen) { /* IE11 */
+                iframe.msRequestFullscreen();
+            }
+        });
+
+        // Fallback jika fullscreen API tidak bekerja
+        function fallbackFullscreen(element) {
+            element.style.position = 'fixed';
+            element.style.top = '0';
+            element.style.left = '0';
+            element.style.width = '100vw';
+            element.style.height = '100vh';
+            element.style.zIndex = '9999';
+            
+            // Tombol untuk keluar
+            const exitBtn = document.createElement('button');
+            exitBtn.innerHTML = '<i class="fas fa-times"></i> Keluar';
+            exitBtn.style.position = 'fixed';
+            exitBtn.style.top = '20px';
+            exitBtn.style.right = '20px';
+            exitBtn.style.zIndex = '10000';
+            exitBtn.style.padding = '8px 15px';
+            exitBtn.style.background = '#e74c3c';
+            exitBtn.style.color = 'white';
+            exitBtn.style.border = 'none';
+            exitBtn.style.borderRadius = '4px';
+            exitBtn.style.cursor = 'pointer';
+            
+            exitBtn.addEventListener('click', function() {
+                element.style.position = '';
+                element.style.top = '';
+                element.style.left = '';
+                element.style.width = '';
+                element.style.height = '';
+                element.style.zIndex = '';
+                document.body.removeChild(exitBtn);
+            });
+            
+            document.body.appendChild(exitBtn);
+        }
+
+        // Deteksi saat keluar dari fullscreen
+        document.addEventListener('fullscreenchange', function() {
+            if (!document.fullscreenElement) {
+                const iframe = document.getElementById('map-iframe');
+                iframe.classList.remove('fullscreen-iframe');
+            }
+        });
+        </script>
+
+                <h2>Pemerintahan</h2>
+                <p>Bupati Kabupaten Bandung saat ini adalah H.M. Dadang Supriatna, S.IP., M.Si. dengan wakil H. Sahrul Gunawan, S.E., yang dilantik pada tahun 2021 dan akan menjabat hingga 2026.</p>
+                
+                <h2>Geografis</h2>
+                <p>Wilayah Kabupaten Bandung memiliki ketinggian antara 500–1.800 mdpl, dengan kemiringan lereng bervariasi dari 0–8%, 8–15%, hingga lebih dari 45%. Secara geografis, terletak di antara 107° 22' – 108° 50' BT dan 6° 41' – 7° 19' LS. Luas wilayahnya mencapai 1.762,4 km² yang terbagi ke dalam 31 kecamatan.</p>
+                
+                <p>Kecamatan terluas adalah Pasirjambu (13,59%), disusul Pangalengan (11,09%), sedangkan kecamatan terkecil adalah Dayeuhkolot (0,63%) dan Margahayu (0,60%).</p>
+                
+                <h2>Batas Administrasi</h2>
+                <table>
+                    <tr>
+                        <th>Utara</th>
+                        <td>Kabupaten Bandung Barat, Kota Bandung, Kota Cimahi, Kabupaten Sumedang</td>
+                    </tr>
+                    <tr>
+                        <th>Timur</th>
+                        <td>Kabupaten Sumedang, Kabupaten Garut</td>
+                    </tr>
+                    <tr>
+                        <th>Selatan</th>
+                        <td>Kabupaten Garut, Kabupaten Cianjur</td>
+                    </tr>
+                    <tr>
+                        <th>Barat</th>
+                        <td>Kabupaten Bandung Barat, Kabupaten Cianjur, Kota Bandung</td>
+                    </tr>
+                </table>
+                
+                <h2>Daftar Kecamatan</h2>
+                <ul>
+                    <li>Arjasari</li>
+                    <li>Baleendah</li>
+                    <li>Banjaran</li>
+                    <li>Bojongsoang</li>
+                    <li>Cangkuang</li>
+                    <li>Cicalengka</li>
+                    <li>Cikancung</li>
+                    <li>Cilengkrang</li>
+                    <li>Cileunyi</li>
+                    <li>Cimaung</li>
+                    <li>Cimenyan</li>
+                    <li>Ciparay</li>
+                    <li>Ciwidey</li>
+                    <li>Dayeuhkolot</li>
+                    <li>Ibun</li>
+                    <li>Katapang</li>
+                    <li>Kertasari</li>
+                    <li>Kutawaringin</li>
+                    <li>Majalaya</li>
+                    <li>Margaasih</li>
+                    <li>Margahayu</li>
+                    <li>Nagreg</li>
+                    <li>Pacet</li>
+                    <li>Pameungpeuk</li>
+                    <li>Pangalengan</li>
+                    <li>Paseh</li>
+                    <li>Pasirjambu</li>
+                    <li>Rancabali</li>
+                    <li>Rancaekek</li>
+                    <li>Solokan Jeruk</li>
+                    <li>Soreang</li>
+                </ul>
+
+                <h2>Berita Mengenai Banjir Akibat Hujan</h2>
+
+                <div class="news-container">
+                    <!-- Berita 1 -->
+                    <div class="news-card">
+                        <div class="news-header">
+                            <h3>Banjir Bandang Terjang Kabupaten Bandung</h3>
+                            <span class="news-date">8 Desember 2022</span>
+                        </div>
+                        <div class="news-content">
+                            <p>Banjir bandang menerjang beberapa wilayah di Kabupaten Bandung, mengubah jalan menjadi sungai deras. Kejadian ini disebabkan oleh curah hujan tinggi dan aliran air dari hulu.</p>
+                            <a href="https://bandung.kompas.com/read/2022/12/08/164130078/banjir-bandang-terjang-kabupaten-bandung-jalan-berubah-jadi-sungai?page=all" target="_blank" class="news-link">Baca Selengkapnya →</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Berita 2 -->
+                    <div class="news-card">
+                        <div class="news-header">
+                            <h3>Angin Kencang dan Banjir Bandang Terjang Kabupaten Bandung</h3>
+                            <span class="news-date">26 Desember 2023</span>
+                        </div>
+                        <div class="news-content">
+                            <p>Bencana menyebabkan 102 rumah rusak dan enam warga luka-luka. BPBD setempat langsung melakukan evakuasi dan pendataan kerusakan.</p>
+                            <a href="https://www.bnpb.go.id/berita/angin-kencang-dan-banjir-bandang-terjang-kabupaten-bandung-102-rumah-rusak-dan-enam-warga-luka-luka" target="_blank" class="news-link">Baca Selengkapnya →</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Berita 3 -->
+                    <div class="news-card">
+                        <div class="news-header">
+                            <h3>Banjir 1.5 Meter di Kabupaten Bandung</h3>
+                            <span class="news-date">21 November 2024</span>
+                        </div>
+                        <div class="news-content">
+                            <p>Banjir setinggi 1.5 meter melanda pemukiman warga, menyebabkan kebutuhan mendesak akan tenda pengungsian dan bantuan logistik.</p>
+                            <a href="https://bandung.kompas.com/read/2024/11/21/173736978/banjir-di-kabupaten-bandung-setinggi-15-meter-warga-butuh-tenda-pengungsian" target="_blank" class="news-link">Baca Selengkapnya →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Rainfall Content -->
+        <div id="rainfall" class="content-section">
+            <div class="dashboard-content">
+                <section class="chart-container">
+                    <h2>Grafik Curah Hujan Tahunan</h2>
+                    <canvas id="rainChart"></canvas>
+                </section>
+            </div>
+            
+            <!-- Tabel Curah Hujan -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Tabel Curah Hujan per Kecamatan (mm)</h3>
+                    <button class="download-btn" onclick="downloadTable()">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+                
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kecamatan</th>
+                                <th>2020</th>
+                                <th>2021</th>
+                                <th>2022</th>
+                                <th>2023</th>
+                                <th>2024</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Arjasari</td><td>218</td><td>229</td><td>259</td><td>169</td><td>152</td></tr>
+                            <tr><td>2</td><td>Baleendah</td><td>122</td><td>129</td><td>145</td><td>94</td><td>84</td></tr>
+                            <tr><td>3</td><td>Banjaran</td><td>139</td><td>146</td><td>166</td><td>107</td><td>97</td></tr>
+                            <tr><td>4</td><td>Bojongsoang</td><td>83</td><td>88</td><td>99</td><td>64</td><td>57</td></tr>
+                            <tr><td>5</td><td>Cangkuang</td><td>79</td><td>84</td><td>96</td><td>61</td><td>55</td></tr>
+                            <tr><td>6</td><td>Cicalengka</td><td>157</td><td>162</td><td>184</td><td>119</td><td>106</td></tr>
+                            <tr><td>7</td><td>Cikancung</td><td>134</td><td>136</td><td>155</td><td>101</td><td>90</td></tr>
+                            <tr><td>8</td><td>Cilengkrang</td><td>141</td><td>151</td><td>162</td><td>108</td><td>97</td></tr>
+                            <tr><td>9</td><td>Cileunyi</td><td>102</td><td>108</td><td>119</td><td>78</td><td>70</td></tr>
+                            <tr><td>10</td><td>Cimaung</td><td>228</td><td>241</td><td>275</td><td>176</td><td>161</td></tr>
+                            <tr><td>11</td><td>Cimenyan</td><td>155</td><td>166</td><td>180</td><td>119</td><td>107</td></tr>
+                            <tr><td>12</td><td>Ciparay</td><td>174</td><td>183</td><td>206</td><td>134</td><td>120</td></tr>
+                            <tr><td>13</td><td>Ciwidey</td><td>200</td><td>216</td><td>247</td><td>156</td><td>142</td></tr>
+                            <tr><td>14</td><td>Dayeuhkolot</td><td>32</td><td>34</td><td>38</td><td>24</td><td>22</td></tr>
+                            <tr><td>15</td><td>Ibun</td><td>214</td><td>219</td><td>248</td><td>161</td><td>145</td></tr>
+                            <tr><td>16</td><td>Katapang</td><td>48</td><td>51</td><td>57</td><td>36</td><td>33</td></tr>
+                            <tr><td>17</td><td>Kertasari</td><td>608</td><td>636</td><td>727</td><td>461</td><td>420</td></tr>
+                            <tr><td>18</td><td>Kutawaringin</td><td>150</td><td>162</td><td>182</td><td>115</td><td>106</td></tr>
+                            <tr><td>19</td><td>Majalaya</td><td>79</td><td>82</td><td>93</td><td>61</td><td>54</td></tr>
+                            <tr><td>20</td><td>Margaasih</td><td>53</td><td>56</td><td>63</td><td>39</td><td>36</td></tr>
+                            <tr><td>21</td><td>Margahayu</td><td>30</td><td>32</td><td>36</td><td>23</td><td>21</td></tr>
+                            <tr><td>22</td><td>Nagreg</td><td>149</td><td>151</td><td>173</td><td>112</td><td>99</td></tr>
+                            <tr><td>23</td><td>Pacet</td><td>360</td><td>373</td><td>424</td><td>274</td><td>248</td></tr>
+                            <tr><td>24</td><td>Pameungpeuk</td><td>45</td><td>48</td><td>54</td><td>353</td><td>319</td></tr>
+                            <tr><td>25</td><td>Pangalengan</td><td>879</td><td>934</td><td>1070</td><td>678</td><td>624</td></tr>
+                            <tr><td>26</td><td>Paseh</td><td>165</td><td>168</td><td>192</td><td>125</td><td>111</td></tr>
+                            <tr><td>27</td><td>Pasirjambu</td><td>912</td><td>970</td><td>1108</td><td>703</td><td>646</td></tr>
+                            <tr><td>28</td><td>Rancabali</td><td>679</td><td>712</td><td>800</td><td>523</td><td>479</td></tr>
+                            <tr><td>29</td><td>Rancaekek</td><td>143</td><td>149</td><td>168</td><td>110</td><td>98</td></tr>
+                            <tr><td>30</td><td>Solokan Jeruk</td><td>75</td><td>77</td><td>88</td><td>57</td><td>51</td></tr>
+                            <tr><td>31</td><td>Soreang</td><td>82</td><td>89</td><td>101</td><td>64</td><td>58</td></tr>
+                            
+                            <tr class="total-row">
+                                <td colspan="2">Jumlah</td>
+                                <td>6,635</td>
+                                <td>6,982</td>
+                                <td>7,915</td>
+                                <td>5,405</td>
+                                <td>4,908</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 - Data Curah Hujan Kabupaten Bandung | WebGIS by Hanipah Nurdini</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+    
+    <script>
+        // Grafik untuk Dashboard
+        const mainCtx = document.getElementById('mainChart').getContext('2d');
+        new Chart(mainCtx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Total Curah Hujan (mm)',
+                    data: [6635, 6982, 7915, 5405, 4908],
+                    backgroundColor: 'rgba(25, 118, 210, 0.1)',
+                    borderColor: 'rgba(25, 118, 210, 1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 4000,
+                        title: {
+                            display: true,
+                            text: 'Curah Hujan (mm)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Grafik untuk Rainfall Section
+        const rainCtx = document.getElementById('rainChart').getContext('2d');
+        new Chart(rainCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Curah Hujan (mm)',
+                    data: [6635, 6982, 7915, 5405, 4908],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(255, 99, 132, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'top',
+                        formatter: (value) => value.toLocaleString(),
+                        font: {
+                            weight: 'bold'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y.toLocaleString() + ' mm';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Curah Hujan (mm)'
+                        }
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
+        });
+
+        // Download Table as CSV
+        function downloadTable() {
+            let csv = 'No,Kecamatan,2020,2021,2022,2023,2024\n';
+            
+            document.querySelectorAll('.data-table tr').forEach(row => {
+                const cells = row.querySelectorAll('td, th');
+                let rowData = [];
+                
+                cells.forEach(cell => {
+                    rowData.push(cell.innerText);
+                });
+                
+                csv += rowData.join(',') + '\n';
+            });
+            
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            link.download = 'curah_hujan_kab_bandung.csv';
+            link.click();
+        }
+
+        // Navigation System
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Update active menu
+                document.querySelectorAll('.menu-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const target = this.getAttribute('data-target');
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(target).classList.add('active');
+                
+                // Update header title
+                const headerTitle = document.querySelector('header h1');
+                if (target === 'about') {
+                    headerTitle.innerHTML = 'Profil Kabupaten Bandung<br><span>Informasi Umum</span>';
+                } else if (target === 'rainfall') {
+                    headerTitle.innerHTML = 'Data Curah Hujan<br><span>Kabupaten Bandung</span>';
+                } else {
+                    headerTitle.innerHTML = 'Dashboard Curah Hujan<br><span>2020–2024</span>';
+                }
+            });
+        });
+    </script>
+
+    <script>
+        function toggleFullscreen() {
+             const mapContainer = document.querySelector('.map-container');
+    
+            if (!document.fullscreenElement) {
+                mapContainer.requestFullscreen().catch(err => {
+                    alert(`Gagal membuka fullscreen: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+        }
+    }
+    </script>
+
+    
+
+
+    <script>
+        // Grafik Perbandingan
+        const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+        new Chart(comparisonCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Pasirjambu (Tertinggi)', 'Margahayu (Terendah)', 'Rata-rata'],
+                datasets: [{
+                    label: 'Curah Hujan (mm)',
+                    data: [4339, 142, 6247.8],
+                    backgroundColor: [
+                        'rgba(231, 76, 60, 0.7)',
+                        'rgba(52, 152, 219, 0.7)',
+                        'rgba(46, 204, 113, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(231, 76, 60, 1)',
+                        'rgba(52, 152, 219, 1)',
+                        'rgba(46, 204, 113, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Curah Hujan (mm)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Perkecil grafik utama
+        const mainCtx = document.getElementById('mainChart').getContext('2d');
+        new Chart(mainCtx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Total Curah Hujan (mm)',
+                    data: [6635, 6982, 7915, 5405, 4908],
+                    backgroundColor: 'rgba(25, 118, 210, 0.1)',
+                    borderColor: 'rgba(25, 118, 210, 1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 4000,
+                        title: {
+                            display: true,
+                            text: 'Curah Hujan (mm)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+
+
+
+</body>
+</html>
